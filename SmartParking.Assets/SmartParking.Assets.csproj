@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Fonts\iconfont.ttf" />
+    <None Remove="Images\Avatar\002m.jpg" />
+    <None Remove="Images\Covers\1.png" />
+    <None Remove="Images\Covers\2.png" />
+    <None Remove="Images\Covers\3.png" />
+    <None Remove="Images\Covers\huA.jpg" />
+    <None Remove="Images\Covers\wanF.jpg" />
+    <None Remove="Images\Covers\yiB.jpg" />
+    <None Remove="Images\Covers\yueA.jpg" />
+    <None Remove="Images\login_back.jpg" />
+    <None Remove="Images\Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\iconfont.ttf" />
+    <Resource Include="Images\Avatar\002m.jpg" />
+    <Resource Include="Images\Covers\1.png" />
+    <Resource Include="Images\Covers\2.png" />
+    <Resource Include="Images\Covers\3.png" />
+    <Resource Include="Images\Covers\huA.jpg" />
+    <Resource Include="Images\Covers\wanF.jpg" />
+    <Resource Include="Images\Covers\yiB.jpg" />
+    <Resource Include="Images\Covers\yueA.jpg" />
+    <Resource Include="Images\login_back.jpg" />
+    <Resource Include="Images\Logo.png" />
+  </ItemGroup>
+
+</Project>
