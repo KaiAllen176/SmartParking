@@ -33,7 +33,7 @@ namespace SmartParking.ViewModels.Pages
         }
 
         /// <summary>
-        /// 往某个集合里加父id为某个值的项
+        /// 填充菜单集合。往某个集合里加父id为某个值的项
         /// </summary>
         private void FillMenus(ObservableCollection<MenuItemModel> menus, int parent_id)
         {

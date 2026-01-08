@@ -2,12 +2,7 @@
 using LiveCharts.Defaults;
 using LiveCharts.Wpf;
 using SmartParking.Models;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartParking.ViewModels.Pages
 {
@@ -35,13 +30,15 @@ namespace SmartParking.ViewModels.Pages
             PageTitle = "数据中心";
             IsCanClose = false;
 
+            #region 板块列表
             BoardList.Add(new BoardModel { Header = "总收入", Value = 568768, Color = "#EC9606", Icon = "\ue66d" });
             BoardList.Add(new BoardModel { Header = "优惠卷(张)", Value = 24, Color = "#088DF6", Icon = "\ue624" });
             BoardList.Add(new BoardModel { Header = "会员累计人数", Value = 698, Color = "#F76E55", Icon = "\ue604" });
             BoardList.Add(new BoardModel { Header = "当前空车位", Value = 80, Color = "#0ACEB1", Icon = "\ue68f" });
             BoardList.Add(new BoardModel { Header = "访客未处理(人)", Value = 5, Color = "#954AF2", Icon = "\ue606" });
+            #endregion
 
-
+            #region 通行记录            
             // 从数据库获取相关数据
             // 后台有数据后，再做对接
             RecordList.Add(new RecordModel
@@ -69,9 +66,9 @@ namespace SmartParking.ViewModels.Pages
                 RecordInfo = "测试车辆进出记录，未见异常"
             });
 
+            #endregion
 
-
-
+            #region 支付类别            
             Series.Add(new PieSeries
             {
                 Title = "微信支付",
@@ -98,8 +95,9 @@ namespace SmartParking.ViewModels.Pages
                 Values = new ChartValues<ObservableValue> { new ObservableValue(12.0) }
             });
 
+            #endregion
 
-
+            #region 信息列表
             InfoList.Add(new PassRecordItemModel()
             {
                 PassDate = "2021-03-01 10:20:36",
@@ -116,6 +114,7 @@ namespace SmartParking.ViewModels.Pages
             InfoList.Add(new PassRecordItemModel() { PassDate = "2021-03-01 10:20:36", Passageway = "A1", TollCollector = "1024", LiftingState = "自动", Discount = 0, State = "正常" });
             InfoList.Add(new PassRecordItemModel() { PassDate = "2021-03-01 10:20:36", Passageway = "A1", TollCollector = "1024", LiftingState = "自动", Discount = 0, State = "正常" });
             InfoList.Add(new PassRecordItemModel() { PassDate = "2021-03-01 10:20:36", Passageway = "A1", TollCollector = "1024", LiftingState = "自动", Discount = 0, State = "正常" });
+            #endregion
         }
     }
 }

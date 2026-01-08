@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace SmartParking.Models
+﻿namespace SmartParking.Models
 {
+    /// <summary>
+    /// 卡片模型
+    /// </summary>
     public class BoardModel
     {
         public string Icon { get; set; }

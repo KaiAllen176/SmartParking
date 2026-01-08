@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:SmartParking.Views.Pages"
              mc:Ignorable="d" 
-             d:DesignHeight="750" d:DesignWidth="800">
+             d:DesignHeight="250" d:DesignWidth="800">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -22,6 +22,7 @@
             <RowDefinition Height="45"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
+        
         <!--搜索输入框-->
         <TextBox Width="300" VerticalAlignment="Center" HorizontalAlignment="Left"
                  Style="{StaticResource SearchTextBoxStyle}"/>
@@ -41,7 +42,7 @@
                     </Button>
         </StackPanel>
 
-        <!--内容部分 -->
+        <!--菜单管理列表 -->
         <Border Grid.Row="1" CornerRadius="5" Background="White" Margin="0,5,0,10">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="5" Color="Gray" ShadowDepth="0" Opacity="0.3"/>
@@ -52,7 +53,6 @@
                 <RowDefinition Height="30"/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
-
             <!--表头-->
             <Border Background="#F7F9FA" Height="1" VerticalAlignment="Bottom"/>
             <Grid TextBlock.FontSize="12" TextBlock.FontWeight="Bold" TextBlock.Foreground="#666">
@@ -68,13 +68,10 @@
                 <TextBlock Text="图标" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="3"/>
                 <TextBlock Text="操作" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="4"/>
             </Grid>
-
             <!--层次树-->
-            <TreeView Grid.Row="1" ItemsSource="{Binding Menus}" BorderThickness="0"
-                      Background="Transparent">
+            <TreeView Grid.Row="1" ItemsSource="{Binding Menus}" BorderThickness="0" Background="Transparent">
                 <TreeView.Resources>
-
-                    <!--容器（“节点盒子”本身）-->
+                    <!--节点盒子容器-->
                     <Style TargetType="TreeViewItem">
                         <Setter Property="IsExpanded" Value="{Binding IsExpanded,Mode=TwoWay}"/>
                         <Setter Property="Template">
@@ -130,7 +127,6 @@
                                         <Trigger Property="IsExpanded" Value="False">
                                             <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed"/>
                                         </Trigger>
-
                                         <!--<Trigger Property="IsMouseOver" Value="True">
                                             <Setter TargetName="border" Property="Background" Value="#1000"/>
                                         </Trigger>-->
@@ -142,7 +138,6 @@
                             </Setter.Value>
                         </Setter>
                     </Style>
-
                     <ControlTemplate TargetType="ToggleButton" x:Key="ExpandeButtonTemplate">
                         <Border Background="#409EFE" CornerRadius="3" Width="15" Height="15">
                             <Path Data="M0 4 8 4M4 0 4 8" Stroke="White" StrokeThickness="1" Name="path"
@@ -156,8 +151,7 @@
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </TreeView.Resources>
-
-                <!--节点盒子里的内容-->
+                <!--节点盒子内容-->
                 <TreeView.ItemTemplate>
                     <HierarchicalDataTemplate ItemsSource="{Binding Children}">
                         <Grid Name="root" Background="Transparent">

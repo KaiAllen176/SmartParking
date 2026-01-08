@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
+//  模型是业务/界面的数据形状
 namespace SmartParking.Models
 {
+    /// <summary>
+    /// 区域模型
+    /// </summary>
     public class AreaModel
     {
         public string ParentId { get; set; }

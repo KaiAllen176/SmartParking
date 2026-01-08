@@ -3,17 +3,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using SmartParking.Base;
 using SmartParking.IService;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+
+//  IQueryable 是“查询表达式树”的容器，而不是真正的集合。
+//  “IQueryable 是 待执行的查询蓝图，到最后“需要数据”时（遍历、.ToList()、.First()、Count() …）
+//  才会由 LINQ Provider（EF Core、EF6、MongoDB Driver、Azure Table SDK …）把整棵表达式树翻译成 一条最优 SQL 发出去
 
 namespace SmartParking.Service
 {
     /// <summary>
-    /// 公共行为，此外各个派生类各自写个性化行为
+    /// 的数据库访问公共服务。此外各个服务类各自写个性化行为
     /// </summary>
     public class BaseService : IBaseService
     {
@@ -22,7 +21,6 @@ namespace SmartParking.Service
         {
             Context = context;
         }
-
 
         #region Query
 

@@ -1,29 +1,28 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Prism.Ioc;
 using Prism.Regions;
-using Prism.Services.Dialogs;
 using Prism.Unity;
 using SmartParking.Base;
 using SmartParking.IService;
 using SmartParking.ORM;
 using SmartParking.Service;
 using SmartParking.Views;
-using System.Configuration;
-using System.Data;
 using System.Windows;
 
 namespace SmartParking
 {
     /// <summary>
-    /// Interaction logic for App.xaml
+    /// 程序入口
     /// </summary>
     public partial class App : PrismApplication
     {
+        //  创建应用程序的主窗口
         protected override Window CreateShell()
         {
             return Container.Resolve<MainView>();
         }
 
+        //  初始化主窗口
         protected override void InitializeShell(Window shell)
         {
             base.InitializeShell(shell);
@@ -31,10 +30,11 @@ namespace SmartParking
             Container.Resolve<IRegionManager>().RegisterViewWithRegion("MainRegion", "DashboardView");
         }
 
+        //  注册类型
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
-            containerRegistry.RegisterDialog<LoginView>();  //  注册成“对话框”
-            containerRegistry.RegisterDialogWindow<DialogWindowEx>();   //  注册成“对话框宿主”
+            containerRegistry.RegisterDialog<LoginView>();  //  注册成“对话框内容”
+            containerRegistry.RegisterDialogWindow<DialogWindowEx>();   //  注册成“对话框窗口”
 
             //  注册相关的实体
             containerRegistry.Register<DbContext, AppDbContext>();

@@ -1,21 +1,19 @@
 ﻿using Prism.Commands;
 using Prism.Regions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartParking.ViewModels.Pages
 {
+    /// <summary>
+    /// 导航页的ViewModel的基类，提供页面标题，关闭命令等通用功能
+    /// </summary>
     public class ViewModelBase : INavigationAware
     {
         public string PageTitle { get; set; } = "页面标题";
+        private string PageName { get; set; }   //  视图页面名称，导航时设置，用于关闭页面时识别
         public bool IsCanClose { get; set; } = true;
-
         public DelegateCommand CloseCommand { get; set; }
-
         IRegionManager _regionManager;
+
         public ViewModelBase(IRegionManager regionManager)
         {
             _regionManager = regionManager;
@@ -23,6 +21,9 @@ namespace SmartParking.ViewModels.Pages
             CloseCommand = new DelegateCommand(DoClose);
         }
 
+        /// <summary>
+        /// 页面关闭
+        /// </summary>
         private void DoClose()
         {
             //  拿到主区域，从区域里移除对应的页面，根据页面的名称
@@ -34,17 +35,25 @@ namespace SmartParking.ViewModels.Pages
             }
         }
 
-        private string PageName { get; set; }
+        /// <summary>
+        /// 导航到该页面时触发
+        /// </summary>
         public void OnNavigatedTo(NavigationContext navigationContext)
         {
             PageName = navigationContext.Uri.ToString();
         }
 
+        /// <summary>
+        /// 是否能够重用
+        /// </summary>
         public bool IsNavigationTarget(NavigationContext navigationContext)
         {
             return true;
         }
 
+        /// <summary>
+        /// 离开该页面时触发
+        /// </summary>
         public void OnNavigatedFrom(NavigationContext navigationContext)
         {
 

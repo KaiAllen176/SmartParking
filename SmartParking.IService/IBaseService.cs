@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace SmartParking.IService
 {
+    /// 公共的数据库访问服务。此外各个服务类各自写个性化行为
     public interface IBaseService
     {
 

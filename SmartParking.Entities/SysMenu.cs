@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
+//  实体是数据库的映射形状
 namespace SmartParking.Entities
 {
+    //  系统菜单实体
     [Table("menus")]
     public class SysMenu
     {

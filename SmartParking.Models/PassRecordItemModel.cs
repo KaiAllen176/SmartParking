@@ -8,6 +8,9 @@ using System.Windows.Input;
 
 namespace SmartParking.Models
 {
+    /// <summary>
+    /// 通行记录项模型
+    /// </summary>
     public class PassRecordItemModel
     {
         public ICommand RecordItemCommand { get; set; } = new DelegateCommand(() =>

@@ -2,21 +2,14 @@
 using Prism.Mvvm;
 using Prism.Services.Dialogs;
 using SmartParking.IService;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Threading;
 
 namespace SmartParking.ViewModels
 {
     public class LoginViewModel : BindableBase, IDialogAware
     {
         public LoginViewModel() { }
-
 
         public string Title => "用户登录";
 
@@ -37,66 +30,52 @@ namespace SmartParking.ViewModels
 
         }
 
-
-
         private bool _isShowLoading;
-
         public bool IsShowLoading
         {
             get { return _isShowLoading; }
             set { SetProperty<bool>(ref _isShowLoading, value); }
         }
 
-
-        private int _blurValue;
-
+        private int _blurValue; //  模糊强度
         public int BlurValue
         {
             get { return _blurValue; }
             set { SetProperty<int>(ref _blurValue, value); }
         }
 
-
         private string _userName = "admin";
-
         public string UserName
         {
             get { return _userName; }
             set { SetProperty<string>(ref _userName, value); }
         }
 
-
         private string _password = "123456";
-
         public string Password
         {
             get { return _password; }
             set { SetProperty<string>(ref _password, value); }
         }
 
-
-        private bool _isRecord;
-
+        private bool _isRecord; //  是否记住密码
         public bool IsRecord
         {
             get { return _isRecord; }
             set { SetProperty<bool>(ref _isRecord, value); }
         }
 
-
         private string _errorInfo;
-
         public string ErrorInfo
         {
             get { return _errorInfo; }
             set { SetProperty<string>(ref _errorInfo, value); }
         }
 
-
         public DelegateCommand LoginCommand { get; set; }
 
-
         IUserService _userService;
+
         public LoginViewModel(IUserService userService)
         {
             _userService = userService;

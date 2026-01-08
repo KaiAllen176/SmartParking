@@ -9,7 +9,7 @@ using System.Windows.Controls;
 namespace SmartParking.Base
 {
     /// <summary>
-    /// 附加属性。密码框帮助类，解决PasswordBox无法绑定Password属性的问题。（ViewModel里被绑定的密码属性要有初始值。）
+    /// 密码框帮助类，解决PasswordBox无法绑定Password属性的问题。（ViewModel里被绑定的密码属性要有初始值。）
     /// </summary>
     public class PasswordEx
     {

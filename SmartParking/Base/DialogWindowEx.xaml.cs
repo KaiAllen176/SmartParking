@@ -1,22 +1,10 @@
 ﻿using Prism.Services.Dialogs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace SmartParking.Base
 {
     /// <summary>
-    /// DialogWindowEx.xaml 的交互逻辑
+    /// DialogWindowEx.xaml 的交互逻辑。  对话框外壳窗口
     /// </summary>
     public partial class DialogWindowEx : Window, IDialogWindow
     {
@@ -25,8 +13,7 @@ namespace SmartParking.Base
             InitializeComponent();
 
             //this.Loaded += DialogWindowEx_Loaded;
-            //this.ContentRendered += DialogWindowEx_ContentRendered;
-            
+            //this.ContentRendered += DialogWindowEx_ContentRendered;            
         }
 
         private void DialogWindowEx_Loaded(object sender, RoutedEventArgs e)

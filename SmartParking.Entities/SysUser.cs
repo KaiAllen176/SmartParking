@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartParking.Entities
 {
+    //  系统用户实体
     public class SysUser
     {
         public int Id { get; set; }

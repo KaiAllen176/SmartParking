@@ -15,7 +15,7 @@
         Title="诺克萨斯停车场管理系统" Height="750" Width="1300">
     
     <WindowChrome.WindowChrome>
-        <WindowChrome GlassFrameThickness="1" 
+        <WindowChrome GlassFrameThickness="0" 
                       NonClientFrameEdges="None"/>
     </WindowChrome.WindowChrome>
 
@@ -196,7 +196,7 @@
             <TabControl Grid.Row="1" Background="Transparent"
                         BorderThickness="0" p:RegionManager.RegionName="MainRegion">
                 <TabControl.Resources>
-
+                    
                     <Style TargetType="TabControl">
                         <Setter Property="Template">
                             <Setter.Value>

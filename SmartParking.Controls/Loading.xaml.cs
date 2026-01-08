@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 namespace SmartParking.Controls
 {
     /// <summary>
-    /// Loading.xaml 的交互逻辑
+    /// Loading.xaml 的交互逻辑。动态加载提示控件（登录，点阵转动）
     /// </summary>
     public partial class Loading : UserControl
     {

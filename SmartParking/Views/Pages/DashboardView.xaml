@@ -7,7 +7,7 @@
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              xmlns:c="clr-namespace:SmartParking.Controls;assembly=SmartParking.Controls"
              mc:Ignorable="d" 
-             d:DesignHeight="750" d:DesignWidth="800">
+             d:DesignHeight="700" d:DesignWidth="800">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -64,9 +64,8 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <!--第一行-->
-            <Border Width="150" HorizontalAlignment="Left" BorderBrush="#EEE" 
-                BorderThickness="0,0,0,1" Margin="10,0,0,0">
+            <!--时间筛选____第一行-->
+            <Border Width="150" HorizontalAlignment="Left" BorderBrush="#EEE" BorderThickness="0,0,0,1" Margin="10,0,0,0">
                 <UniformGrid Rows="1">
                     <RadioButton Content="今天" Style="{StaticResource TopTabButtonStyle}" HorizontalContentAlignment="Left" IsChecked="True" />
                     <RadioButton Content="本周" Style="{StaticResource TopTabButtonStyle}" HorizontalContentAlignment="Center"/>
@@ -82,7 +81,7 @@
                         SelectedDate="{Binding CurrentDate}"/>
             </StackPanel>
 
-            <!--第二行-->
+            <!--板块列表____第二行-->
             <ItemsControl Grid.Row="1" ItemsSource="{Binding BoardList}" d:Height="100">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -120,13 +119,13 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!--第三行-->
+            <!--最新进出车辆记录 + 统计信息____第三行-->
             <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="3*"/>
                     <ColumnDefinition Width="2*"/>
                 </Grid.ColumnDefinitions>
-                <!--第一列-->
+                <!--最新进出车辆记录-->
                 <Border CornerRadius="5" Background="#FAFCFF" Margin="10">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="10" ShadowDepth="0" Direction="0" Color="#555" Opacity="0.1"/>
@@ -137,7 +136,6 @@
                         <RowDefinition Height="45"/>
                         <RowDefinition/>
                     </Grid.RowDefinitions>
-                    <!--列头-->
                     <Border Background="#EFEFEF" Height="1" VerticalAlignment="Bottom"/>
                     <TextBlock Text="最新进出车辆记录" FontSize="14" VerticalAlignment="Center"
                            HorizontalAlignment="Left" Margin="15,0" FontWeight="Normal" Foreground="#888"/>
@@ -194,18 +192,17 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </Grid>
-
-                <!--第二列-->
+                <!--统计信息-->
                 <Grid Grid.Column="1">
                     <Grid.RowDefinitions>
                         <RowDefinition/>
                         <RowDefinition/>
                     </Grid.RowDefinitions>
+                    <!--今日收费汇总-->
                     <Border CornerRadius="5" Background="White" Margin="10">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="10" ShadowDepth="0" Direction="0" Color="#555" Opacity="0.1"/>
                         </Border.Effect>
-
                         <Grid Margin="20">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="28"/>
@@ -213,7 +210,6 @@
                             </Grid.RowDefinitions>
                             <TextBlock Text="今日收费汇总" VerticalAlignment="Center" Foreground="#555"/>
                             <TextBlock Text="&#xec86;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
-
                             <lvc:PieChart  Grid.Row="1" Name="pie1" LegendLocation="Right" 
                                        InnerRadius="30" Margin="5" HoverPushOut="1" DataTooltip="{x:Null}" Series="{Binding Series}">
                                 <lvc:PieChart.ChartLegend>
@@ -222,8 +218,8 @@
                             </lvc:PieChart>
                         </Grid>
                     </Border>
-
                     <UniformGrid Grid.Row="1" Rows="1">
+                        <!--各收费车场排行-->
                         <Grid>
                             <Border Background="White" Margin="10,10,5,10" CornerRadius="5">
                                 <Border.Effect>
@@ -238,7 +234,6 @@
                                 </Grid.RowDefinitions>
                                 <TextBlock Text="各收费车场排行" VerticalAlignment="Center" Foreground="#555"/>
                                 <TextBlock Text="&#xec86;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
-
                                 <UniformGrid Grid.Row="1" Rows="1">
                                     <Grid>
                                         <Grid.RowDefinitions>
@@ -300,6 +295,7 @@
                                 <TextBlock Text="各停车场" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="10" Foreground="#888"/>
                             </Grid>
                         </Grid>
+                        <!--进出车辆统计-->
                         <Grid>
                             <Border Background="White" Margin="5,10,10,10" CornerRadius="5">
                                 <Border.Effect>
@@ -324,7 +320,7 @@
                 </Grid>
             </Grid>
 
-            <!--第四行-->
+            <!--各门岗通行记录____第四行-->
             <Border Grid.Row="3" Background="#FAFCFF" CornerRadius="5" Margin="10">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="10" ShadowDepth="0" Direction="0" Color="#555" Opacity="0.1"/>
@@ -338,7 +334,6 @@
                     <TextBlock Text="各门岗通行记录" VerticalAlignment="Center" Margin="10,0" 
                            FontSize="14"
                            FontWeight="Normal" Foreground="#555"/>
-
                     <DataGrid Grid.Row="1" ItemsSource="{Binding InfoList}" Margin="0,0,0,10">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="日期" Width="*" Binding="{Binding PassDate}"/>

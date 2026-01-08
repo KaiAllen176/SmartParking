@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace SmartParking.Models
 {
+    /// <summary>
+    /// 最新通行记录项模型
+    /// </summary>
     public class RecordModel
     {
         public string CarImage { get; set; }

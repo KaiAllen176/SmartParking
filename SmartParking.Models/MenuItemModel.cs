@@ -1,13 +1,11 @@
 ﻿using Prism.Mvvm;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartParking.Models
 {
+    /// <summary>
+    /// 菜单项模型
+    /// </summary>
     public class MenuItemModel : BindableBase
     {
         public string MenuIcon { get; set; }

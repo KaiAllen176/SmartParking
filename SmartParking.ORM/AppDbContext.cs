@@ -1,21 +1,19 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using SmartParking.Entities;
-using SmartParking.Models;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SmartParking.ORM
 {
+    /// <summary>
+    /// EF Core 的全局配置
+    /// </summary>
     public class AppDbContext : DbContext
     {
+        // 1. DI 入口：框架把配置好的 DbContextOptions 塞进来
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) {   }
 
+        // 2. 兜底连接串：只有在代码里手动 new AppDbContext() 时才会走到这里。配置数据库连接字符串
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
@@ -24,13 +22,13 @@ namespace SmartParking.ORM
             }
         }
 
+        // 3. 实体↔表 映射规则
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //  配置实体映射关系
-
+            // 把菜单图标字段做自定义转换：字符 ↔ 16 进制字符串
             //  字体图标编号的转换。Unicode 字符（用于界面显示）和其十六进制编码（用于数据库存储，无'&#....;(\u....) 这个XAML（C#）里Unicode编码的前后缀'）之间的转换
             //  页面 =》数据库的转换
-            //  数据库 =》也买你的转换
+            //  数据库 =》页面的转换
             ValueConverter iconValueConverter =
                 new ValueConverter<string, string>(
                     p2d => string.IsNullOrEmpty(p2d) ? null : ((int)p2d.ToArray()[0]).ToString("x"),
@@ -41,6 +39,7 @@ namespace SmartParking.ORM
                 .HasConversion(iconValueConverter);
         }
 
+        // 4. 声明“数据门户”——每个 DbSet 对应一张表
         public virtual DbSet<SysUser> SysUser { get; set; }
         public virtual DbSet<SysMenu> SysMenu { get; set; }
     }

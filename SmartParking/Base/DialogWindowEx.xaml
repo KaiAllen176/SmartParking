@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SmartParking.Base"
         mc:Ignorable="d" ResizeMode="CanResize"
+        d:Width="80" d:Height="50"
         WindowStartupLocation="CenterScreen" Background="{x:Null}"
         Width="{Binding Content.Width,RelativeSource={RelativeSource self}}"
         Height="{Binding Content.Height,RelativeSource={RelativeSource self}}">

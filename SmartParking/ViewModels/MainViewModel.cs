@@ -5,12 +5,7 @@ using Prism.Services.Dialogs;
 using SmartParking.Entities;
 using SmartParking.IService;
 using SmartParking.Models;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartParking.ViewModels
 {
@@ -40,7 +35,8 @@ namespace SmartParking.ViewModels
             FillMenus(Menus, 0);
         }
 
-        #region 菜单相关功能
+
+        #region 菜单相关
         List<SysMenu> originMenus;
 
         private ObservableCollection<MenuItemModel> _menus = new ObservableCollection<MenuItemModel>();
@@ -53,7 +49,7 @@ namespace SmartParking.ViewModels
         public DelegateCommand<MenuItemModel> OpenViewCommand { get; set; }
 
         /// <summary>
-        /// 往某个集合里加父id为某个值的项
+        /// 往某个菜单集合里加父id为某个值的菜单项
         /// </summary>
         private void FillMenus(ObservableCollection<MenuItemModel> menus, int parent_id)
         {
@@ -78,6 +74,10 @@ namespace SmartParking.ViewModels
             }
         }
 
+        /// <summary>
+        /// 展开子菜单或打开对应的View
+        /// </summary>
+        /// <param name="model"></param>
         private void DoOpenView(MenuItemModel model)
         {
             //  RegionManager 请求导航到指定的 View
@@ -90,7 +90,6 @@ namespace SmartParking.ViewModels
             {
                 _regionManager.RequestNavigate("MainRegion", model.TargetView);
             }
-
         }
         #endregion
     }
